@@ -1,70 +1,143 @@
-# Getting Started with Create React App
+# 🎨 Knowledge Sharing Platform – Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based frontend application styled with Tailwind CSS that allows users to create, edit, and explore knowledge articles with AI-assisted writing support.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+# Approach
 
-### `npm start`
+## 🔹 Architecture Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Frontend architecture:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+React Components
+↓
+Axios API Layer
+↓
+Express Backend
 
-### `npm test`
+- React Router manages page navigation.
+- Axios handles API communication.
+- Interceptors manage token attachment and auto-logout.
+- Tailwind CSS provides responsive UI styling.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🔹 Folder Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+frontend/
+│
+├── src/
+│ ├── components/
+│ │ └── Navbar.js
+│ │
+│ ├── pages/
+│ │ ├── Login.js
+│ │ ├── Signup.js
+│ │ ├── Home.js
+│ │ ├── CreateArticle.js
+│ │ ├── MyArticles.js
+│ │ └── ArticleDetail.js
+│ │
+│ ├── services/
+│ │ └── api.js # Axios config + interceptors
+│ │
+│ ├── App.js
+│ └── index.js
+├── package.json
+└── package-lock.json
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🔹 Key Design Decisions
 
-### `npm run eject`
+- Used functional components with hooks.
+- Implemented Axios request interceptor for JWT.
+- Implemented response interceptor for auto-logout on 401.
+- Used Tailwind CSS for clean Medium-style UI.
+- Stored token in localStorage.
+- Implemented automatic session expiration handling.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# AI Usage (Mandatory Section)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🔹 AI Tools Used
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- ChatGPT
+- GitHub Copilot
+- Claude AI
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔹 Where AI Helped
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Suggested Tailwind UI structure.
+- Helped implement Axios interceptors.
+- Assisted with JWT expiry handling.
+- Provided guidance on route protection.
+- Helped refine article editing UI.
+- Helped with API integration.
+- Helped with authentication and authorization.
+- Helped with error handling.
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🔹 Manual Improvements
 
-### Analyzing the Bundle Size
+- Refined Tailwind styling manually.
+- Improved layout responsiveness.
+- Structured page components clearly.
+- Cleaned up routing logic.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Example:
 
-### Making a Progressive Web App
+> Used ChatGPT for UI structure suggestions, then manually refined Tailwind classes and improved responsiveness.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+# Setup Instructions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🔹 Prerequisites
 
-### Deployment
+- Node.js (v18+)
+- Backend running on port 5000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+## 🔹 Frontend Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+cd frontend
+npm install
+npm start
+
+## 🔹App runs at:
+http://localhost:3000
+
+## 🔹 Authentication Handling
+
+-JWT token stored in localStorage.
+-Axios attaches token automatically.
+-If backend returns 401:
+ --Token is removed.
+ --User is redirected to login.
+-Session expires after 15 minutes.
+
+## 🔹 UI Features
+
+-Medium-style clean design
+-Article listing & search
+-Create & edit articles
+-AI Improve button
+-Auto logout on token expiry
+-Responsive layout
+
+## 🔹 AI Feature
+
+Mock AI assists writing by:
+-Improving grammar
+-Upgrading vocabulary
+-Capitalizing sentences
+-Enhancing tone
+Architecture supports real AI API integration in future.
